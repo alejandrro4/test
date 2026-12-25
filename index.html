@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<title>Finde junts</title>
+<title>Un finde junts</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050d0b">
@@ -120,7 +120,7 @@ const cap=o=>o.fs*.865;
 
 const wT=word('#words','TERRA',.8,.2),wE=word('#words','EUROPA',.92,.2),wC=word('#words','CATALUNYA',.94,.2),wD=word('#words','CERDANYA',.94,.2),
  wP=word('#words','PUIGCERDÀ',.62,.1),wF=word('#words','FINDE',.9,.15),wA=word('#words','AQUÍ',.9,.185),
- wJ1=word('#words','FINDE',.92,.165),wJ2=word('#words','JUNTS',.92,.165);
+ wJ1=word('#words','UN FINDE',.92,.165),wJ2=word('#words','JUNTS',.92,.165);
 /* ---------- knit blanket ---------- */
 const NOR=['...X.....X.......','....X...X....X...','.X...X.X...X.X...','..X..XXX..X.X.X..','...XX.X.XX...X...','.....XXX....XXX..','...XX.X.XX...X...','..X..XXX..X.X.X..','.X...X.X...X.X...','....X...X....X...','...X.....X.......'];
 function knit(){const c=MAN,g=c.getContext('2d');c.width=W*D;c.height=H*D;const n=34,s=c.width/n*(W>H?H/W*1.1:1),rh=s*.82;
@@ -1053,9 +1053,9 @@ function tarja(g,sc){g.fillStyle='#0004';g.beginPath();g.roundRect(-CW/2+.006,-C
     if(ok<=0){const q=g.createLinearGradient(0,y-.06,0,y+.06);q.addColorStop(0,'rgba(255,74,74,0)');q.addColorStop(.5,'rgba(255,74,74,.42)');q.addColorStop(1,'rgba(255,74,74,0)');g.fillStyle=q;g.fillRect(-.14,y-.06,.28,.12);g.fillStyle='#ff4a4a';g.fillRect(-.14,y-.004,.28,.008)}
     else{g.fillStyle=`rgba(31,163,92,${.22*ok})`;g.fillRect(-.14,-.14,.28,.28)}g.globalAlpha=1}}
 // the title, laid out for a box w x h
-const kF=()=>width('FINDE'),kJ=()=>width('JUNTS');
+const kF=()=>width('UN FINDE'),kJ=()=>width('JUNTS');
 function titol(g,w,h,u,capi){g.fillStyle=NE;g.fillRect(0,0,w,h);const hs=w>h,S2=min(w*.8,h*(hs?.36:.4)),fw=min(w*.92,h*(hs?.72:1.2)),f1=min(fw/kF(),h*.25/.865),f2=min(fw/kJ(),h*.25/.865),c1=f1*.865,c2=f2*.865,gp=fw*.035,cap1=S2*1.03,y0=max(h*.05,(h-cap1-c1-c2-gp)/2);
-  for(const[s,k,fs,cp0,yb,col]of[['FINDE',kF(),f1,c1,y0+c1,GR],['JUNTS',kJ(),f2,c2,y0+c1+gp+c2,VE]]){const n=s.length;let x=w/2-k*fs/2;for(let i=0;i<n;i++){const cw=width(s[i])*fs,j=(s==='JUNTS'?5:0)+i,z=u<0?0:sin(PI*seg(u,.02+j*.045,.36+j*.045)),d=u<0?0:sin((u*2-j*.35)*PI)*seg(u,.7,1.1);g.save();g.translate(x+cw/2,yb-z*fs*.16-max(0,d)*fs*.035);g.rotate(d*.03);g.scale(1+z*.06,1+z*.1);txt(g,s[i],0,0,fs,col);g.restore();x+=cw}}
+  for(const[s,k,fs,cp0,yb,col]of[['UN FINDE',kF(),f1,c1,y0+c1,GR],['JUNTS',kJ(),f2,c2,y0+c1+gp+c2,VE]]){const n=s.length;let x=w/2-k*fs/2;for(let i=0;i<n;i++){const cw=width(s[i])*fs,j=(s==='JUNTS'?8:0)+i,z=u<0?0:sin(PI*seg(u,.02+j*.045,.36+j*.045)),d=u<0?0:sin((u*2-j*.35)*PI)*seg(u,.7,1.1);g.save();g.translate(x+cw/2,yb-z*fs*.16-max(0,d)*fs*.035);g.rotate(d*.03);g.scale(1+z*.06,1+z*.1);txt(g,s[i],0,0,fs,col);g.restore();x+=cw}}
   if(capi&&u>.1){const k=back(seg(u,.12,.6)),a=u*9,o={gx:.25*sin(u*3),gy:-.5,boca:.75+.25*sin(a),wob:.7*sin(a),roll:.07*sin(a*.5),capY:-.01*abs(sin(a*.5)),l:[-.33,-.72+.03*sin(a),-.35+.35*sin(a)],r:[.33,-.72-.03*sin(a),.35+.35*sin(a)],lk:-1,rk:-1,vermell:.35,mig0:g=>{for(const s of[-1,1]){const h=s<0?o.l:o.r,a=[s*.2,-.44],e=ik(a[0],a[1],h[0],h[1],.17,.16,-s);g.fillStyle='#8a5a35';g.fill(tube(spine([[...a,.066,.066],[...e,.053,.053],[h[0],h[1],.034,.034]],5)))}},earL:.2*sin(a),earR:-.2*sin(a)};if(u>1.2&&u<1.35)o.eye=0;capyF(g,w/2,h+S2*mix(1.35,.16,k)-abs(sin(a*.5))*S2*.025,S2,o)}}
 // phone, height .4; front = the screen looks at us. asp0 = width/height of the screen
 function mobil(g,front,sw,sh,b){ // units: whatever the caller scaled
